@@ -2,12 +2,12 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import express from "express";
-import { studentsRouter } from "./routes/students.js";
-import { instructorsRouter } from "./routes/instructors.js";
-import { gradesRouter } from "./routes/grades.js";
-import { enrollmentsRouter } from "./routes/enrollments.js";
-import { coursesRouter } from "./routes/courses.js";
-import { assignmentsRouter } from "./routes/assignments.js";
+import studentsRouter from "./routes/students.js";
+import instructorsRouter from "./routes/instructors.js";
+import gradesRouter from "./routes/grades.js";
+import enrollmentsRouter from "./routes/enrollments.js";
+import coursesRouter from "./routes/courses.js";
+import assignmentsRouter from "./routes/assignments.js";
 
 
 const app = express();
@@ -26,7 +26,7 @@ const data = JSON.parse(fs.readFileSync(filepath, "utf-8"));
  * fs.writeFile(filepath, JSON.stringify(data));
  */
 app.use("/students", studentsRouter);
-app.use("instructors", instructorsRouter);
+app.use("/instructors", instructorsRouter);
 app.use("/grades", gradesRouter );
 app.use("/enrollments", enrollmentsRouter);
 app.use("/courses", coursesRouter);

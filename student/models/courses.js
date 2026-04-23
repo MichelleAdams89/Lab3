@@ -2,17 +2,16 @@ import fs from "fs";
 import path from "path";
 import {fileURLToPath} from "url";
 
-const__filename = fileURLToPath(import.meta.url);
+const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const filepath = path.join(__dirname, "data.json");
+const filepath = path.join(__dirname, "../data.json");
 
-
-readData = () => {
+const readData = () => {
     return JSON.parse(fs.readFileSync(filepath, "utf-8"));
 }
 
-writeData = (data) => {
+const writeData = (data) => {
     fs.writeFileSync(filepath, JSON.stringify(data));
 }
 
@@ -23,7 +22,8 @@ export function getCourses() {
 
 export function createCourse(body) {
     const data = readData();
-    const newCourse = { id: data.courses.length + 1, ...body};
+    const maxId = data.courses.length > 0 ? Math.max(...data.courses.map(c => c.id || 0)) : 200;
+    const newCourse = { id: maxId + 1, ...body};
     data.courses.push(newCourse);
     writeData(data);
     return newCourse;
